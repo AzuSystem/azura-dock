@@ -15,19 +15,18 @@ Window {
     color: "transparent"
     x: ( screen.width / 2 ) - ( window.width / 2 )
     y: autoHidden ? screen.height + 2 : screen.height - window.height - 15
-    opacity: autoHidden ? 0 : 1
 
     LayerShell.Window.anchors: LayerShell.Window.AnchorBottom
     LayerShell.Window.layer: LayerShell.Window.LayerTop
-    LayerShell.Window.margins.bottom: 15
+    LayerShell.Window.margins.bottom: autoHidden ? -window.height + 2 : 15
     
-    LayerShell.Window.exclusionZone: window.height + LayerShell.Window.margins.bottom
+    LayerShell.Window.exclusionZone: allowAutoHide ? -1 : window.height + LayerShell.Window.margins.bottom
     // LayerShell.Window.keyboardInteractivity: LayerShell.Window.KeyboardInteractivityNone
 
 
     property date currentTime: new Date()
     property date currentDate: new Date()
-    property bool allowAutoHide: false
+    property bool allowAutoHide: true
     property bool autoHidden: false // the visibility of the dock itself
 
     Behavior on y {
@@ -37,13 +36,13 @@ Window {
         }
     }
 
-    Behavior on opacity {
-        NumberAnimation {
-            duration: 450
-            easing.type: Easing.InQuart
-        }
-
-    }
+    // nahh bruh ts will segfault it :sob: someone pls help, make a pr!
+    // Behavior on LayerShell.Window.margins.bottom {
+    //     NumberAnimation {
+    //         duration: 650
+    //         easing.type: Easing.InOutQuart
+    //     }
+    // }
 
     Timer {
         interval: 1000
@@ -70,6 +69,15 @@ Window {
         border.width: 1
         border.color: "#20ffffff"
         radius: 12
+        opacity: autoHidden ? 0 : 1
+
+        Behavior on opacity {
+            NumberAnimation {
+                duration: 450
+                easing.type: Easing.InQuart
+            }
+
+        }
 
         Item {
             width: window.width
