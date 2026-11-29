@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Controls
 import Qt5Compat.GraphicalEffects
 import QtQuick.Window
+import org.kde.layershell 1.0 as LayerShell
 import "../components"
     
 Window {
@@ -16,9 +17,17 @@ Window {
     y: autoHidden ? screen.height + 2 : screen.height - window.height - 15
     opacity: autoHidden ? 0 : 1
 
+    LayerShell.Window.anchors: LayerShell.Window.AnchorBottom
+    LayerShell.Window.layer: LayerShell.Window.LayerTop
+    LayerShell.Window.margins.bottom: 15
+    
+    LayerShell.Window.exclusionZone: window.height + LayerShell.Window.margins.bottom
+    // LayerShell.Window.keyboardInteractivity: LayerShell.Window.KeyboardInteractivityNone
+
 
     property date currentTime: new Date()
-    property bool allowAutoHide: true
+    property date currentDate: new Date()
+    property bool allowAutoHide: false
     property bool autoHidden: false // the visibility of the dock itself
 
     Behavior on y {
