@@ -1,0 +1,3 @@
+module com.azusystem.azura
+depends QtQuick
+PinnedList 1.0 PinnedList.qml

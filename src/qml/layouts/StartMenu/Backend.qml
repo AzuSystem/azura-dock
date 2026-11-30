@@ -209,7 +209,7 @@ Item {
 	function launchEntry(path) {
 		console.log("Launch Entry: " + path)
 		rustBackend.launchEntry(path)
-		frontend.visible = false;
+		startMenu.active = false
 	}
 
 	function pinLauncherEntry(json) {
