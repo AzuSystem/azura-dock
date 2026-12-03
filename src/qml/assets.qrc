@@ -48,5 +48,7 @@
         <file>assets/icons/wifi/two.svg</file>
         <file>assets/icons/wifi/one.svg</file>
         <file>assets/icons/wifi/zero.svg</file>
+        <file>layouts/OSD/Assets/Brightness/high.svg</file>
+        <file>layouts/OSD/Assets/Brightness/low.svg</file>
     </qresource>
 </RCC>

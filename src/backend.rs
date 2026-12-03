@@ -1,4 +1,3 @@
-
 /// The bridge definition for our QObject
 #[cxx_qt::bridge]
 pub mod qobject {
@@ -15,7 +14,10 @@ pub mod qobject {
         // based on the Rust struct MyObjectRust.
         #[qobject]
         #[qml_element]
+    	#[qproperty(QString, current_system_volume)]
         type PinnedList = super::PinnedListRust;
+
+        // ill sort these out next time-
 
         #[qinvokable]
         #[cxx_name = "fetchPinnedJSON"]
@@ -48,9 +50,13 @@ use std::path::Path;
 use freedesktop_icons;
 use freedesktop_desktop_entry::DesktopEntry;
 use serde::Serialize;
+use volumecontrol_linux::AudioDevice;
+use volumecontrol_core::AudioDevice as _;
 
-#[derive(Default)]
-pub struct PinnedListRust;
+// #[derive(Default)]
+pub struct PinnedListRust {
+    current_system_volume: QString,
+}
 
 /// The Rust struct for the QObject
 #[derive(Clone, Serialize)]
@@ -58,6 +64,37 @@ struct AppIcon {
     name: String,
     icon: String,
     path: String,
+}
+
+impl Default for PinnedListRust {
+    fn default() -> Self {
+        let current_volume = match AudioDevice::from_default() {
+            Ok(device) => {
+                println!("{device}");  // e.g. "Built-in Audio (alsa_output.pci-…)"
+                match device.get_vol() {
+                    Ok(volume) => {
+                        println!("Current volume: {volume}%",);
+                        QString::from(&volume.to_string())
+                    }
+                    Err(error) => {
+                        eprintln!("Failed to get volume :( -> {error}");
+                        QString::from("-1") // internally, it inteprets this as no audio
+                    }
+                }
+            }
+            Err(error) => {
+                eprintln!("Failed to get audio device... :( -> {error}");
+                QString::from("-1") // internally, it'll inteprets this as no audio                
+            }
+        };
+
+
+        Self {
+            // current_system_volume: QString::from(.as_str()).
+            // current_system_volume: self.as_mut().set_current_system_volume(QString::from(device.get_vol()))
+            current_system_volume: current_volume
+        }
+    }
 }
 
 impl qobject::PinnedList {
