@@ -34,7 +34,7 @@ Button {
 		enter: Transition {
 			NumberAnimation {
 				property: "width"
-				from: 0
+				from: 1
 				to: 180
 				duration: 250
 				easing.type: Easing.OutCubic
@@ -42,7 +42,7 @@ Button {
 
 			NumberAnimation {
 				property: "height"
-				from: 0
+				from: 1
 				to: height + ( padding * 2 ) + padding
 				duration: 200
 				easing.type: Easing.OutBack
