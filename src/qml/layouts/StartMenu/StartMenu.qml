@@ -2,7 +2,6 @@ import QtQuick
 import QtQuick.Controls
 import Qt5Compat.GraphicalEffects
 import QtQuick.Window
-import "../Components"
 import org.kde.layershell 1.0 as LayerShell
 
 Window {

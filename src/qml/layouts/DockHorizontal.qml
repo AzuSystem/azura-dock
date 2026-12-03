@@ -2,7 +2,7 @@ import QtQuick
 import QtQuick.Controls
 import QtQuick.Effects
 import QtQuick.Layouts
-import "Components"
+import "Dock"
 
 Rectangle {
 	id: dock
@@ -29,21 +29,38 @@ Rectangle {
 		anchors.fill: parent
 		spacing: 0
 
-		Button {
+		Button { // Start Button
+			id: startButton
 			Layout.preferredWidth: dock.height
 			Layout.fillHeight: true
+		    hoverEnabled: true
 
 			onClicked: {
 				startMenu.active = !startMenu.active;
 			}
 
 			background: Rectangle {
-				color: parent.hovered ? "#07ffffff" : "transparent"
+        		color: startButton.pressed ? "#20000000" : startButton.hovered ? "#07ffffff" : "transparent"
+
+        		Behavior on color {
+        		    ColorAnimation {
+        		        duration: 100
+        		        easing.type: Easing.InOutQuart
+        		    }
+        		}
+
 				Image {
 					anchors.centerIn: parent
 					width: parent.width - 20
 					height: parent.height - 20
 					source: "../assets/logo.png"
+        			scale: startButton.pressed ? 0.95 : startButton.hovered ? 1.05 : 1.0
+					Behavior on scale {
+					    NumberAnimation {
+					        duration: 150
+					        easing.type: Easing.OutCirc
+					    }
+					}
 				}
 			}
 		}
