@@ -68,20 +68,38 @@ Window {
         		height: parent.height
     			color: "transparent"
 
-	        	Rectangle {
-	        		width: parent.width * ( volume / 100 )
-	        		height: 4
-	        		color: "#ffffffff"
-	        		radius: 14
-            		anchors.verticalCenter: parent.verticalCenter
+	        	// Rectangle {
+	        	// 	width: parent.width * ( volume / 100 )
+	        	// 	height: 4
+	        	// 	color: "#ffffffff"
+	        	// 	radius: 14
+            	// 	anchors.verticalCenter: parent.verticalCenter
 
-                    Behavior on width {
-                        NumberAnimation {
-                            duration: 250
-                            easing: Easing.InOutQuart
+
+        		// }
+
+                Slider {
+                    width: parent.width
+                    height: 4
+                    value: volume
+                    to: 100
+                    anchors.verticalCenter: parent.verticalCenter
+
+                    background: Rectangle {
+                        width: parent.visualPosition * parent.width
+                        radius: 2
+                        color: "white"
+
+                        Behavior on width {
+                            NumberAnimation {
+                                duration: 250
+                                easing: Easing.OutQuart
+                            }
                         }
                     }
-        		}
+
+                    handle: Item {}
+                }
 
                 Rectangle {
                     width: parent.width
