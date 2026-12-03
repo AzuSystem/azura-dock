@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Effects
+import QtQuick.Layouts
 import "Components"
 
 Rectangle {
@@ -13,18 +14,24 @@ Rectangle {
 	opacity: autoHidden ? 0 : 1
 	clip: true
 
+	readonly property int dockControlsSize: 20
+	// readonly property int volumeLevel: 3
+	readonly property string volumeLevel: "high"
+
 	Behavior on opacity {
 		NumberAnimation {
 			duration: 450
 			easing.type: Easing.InQuart
 		}
-
 	}
 
-	Row {
+	RowLayout {
+		anchors.fill: parent
+		spacing: 0
+
 		Button {
-			width: dock.height
-			height: dock.height
+			Layout.preferredWidth: dock.height
+			Layout.fillHeight: true
 
 			onClicked: {
 				startMenu.active = !startMenu.active;
@@ -41,50 +48,173 @@ Rectangle {
 			}
 		}
 
-		DividerV { anchors.verticalCenter: parent.verticalCenter } // more like MalodyV :fire:^TREE(3)
+		DividerV { Layout.alignment: Qt.AlignVCenter } // more like MalodyV :fire:^TREE(3)
 
 		ListModel {
-		    id: pinnedDockItems
-		    ListElement {
-		        iconSrc: "../assets/icons/dolphin.svg"
-		    }
+			id: pinnedDockItems
+			ListElement {
+				iconSrc: "../assets/icons/dolphin.svg"
+			}
 
-		    ListElement {
-		        iconSrc: "../assets/icons/dolphin.svg"
-		    }
+			ListElement {
+				iconSrc: "../assets/icons/dolphin.svg"
+			}
 
-		    ListElement {
-		        iconSrc: "../assets/icons/dolphin.svg"
-		    }
+			ListElement {
+				iconSrc: "../assets/icons/dolphin.svg"
+			}
 
-		    ListElement {
-		        iconSrc: "../assets/icons/dolphin.svg"
-		    }
+			ListElement {
+				iconSrc: "../assets/icons/dolphin.svg"
+			}
 
 		}
 
 		ListView {
-		    // width: window.width - ( window.height - 1 ) - dockControls.width - 14 // done to excl. start button + divider.. wth is this code-
-		    width: dock.width - 200
-		    height: dock.height
-		    orientation: ListView.Horizontal
-		    model: pinnedDockItems
-		    spacing: 0
-		    clip: true
+			// width: window.width - ( window.height - 1 ) - dockControls.width - 14 // done to excl. start button + divider.. wth is this code-
+			Layout.fillWidth: true
+			Layout.fillHeight: true
+			orientation: ListView.Horizontal
+			model: pinnedDockItems
+			spacing: 0
+			clip: true
 
-		    // interactive: contentWidth > width // if the dock is full enough, then itll allow drag overshoot
-		    // boundsBehavior: Flickable.StopAtBounds
+			// interactive: contentWidth > width // if the dock is full enough, then itll allow drag overshoot
+			// boundsBehavior: Flickable.StopAtBounds
 
-		    ScrollBar.horizontal: ScrollBar {
-		        policy: ScrollBar.AsNeeded
-		    }
+			ScrollBar.horizontal: ScrollBar {
+				policy: ScrollBar.AsNeeded
+			}
 
-		    delegate: AppIcon {
-		        iconSource: iconSrc
-		    }
+			delegate: AppIcon {
+				iconSource: iconSrc
+			}
 		}
 
-		DividerV { anchors.verticalCenter: parent.verticalCenter }
+		DividerV { Layout.alignment: Qt.AlignVCenter }
 
+		Row {
+			Layout.preferredHeight: dockControlsSize
+			Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
+			spacing: 10
+			leftPadding: 10
+			rightPadding: 14
+
+			Button {
+				width: dockControlsSize
+				height: dockControlsSize
+
+				background: Image {
+					source: "../assets/icons/arrowup.svg"
+					layer.enabled: parent.hovered ? true : false
+					layer.effect: MultiEffect {
+						shadowEnabled: true
+						shadowColor: "#60ffffff"
+						shadowBlur: 1
+						blurMax: 24
+						shadowHorizontalOffset: 0
+						shadowVerticalOffset: 0
+					}
+				}
+			}
+
+			Button {
+				width: dockControlsSize
+				height: dockControlsSize
+
+				background: Image {
+					source: "../assets/icons/volume/" + volumeLevel + ".svg"
+					layer.enabled: parent.hovered ? true : false
+					layer.effect: MultiEffect {
+						shadowEnabled: true
+						shadowColor: "#60ffffff"
+						shadowBlur: 1
+						blurMax: 24
+						shadowHorizontalOffset: 0
+						shadowVerticalOffset: 0
+					}
+				}
+			}
+
+			Button {
+				width: dockControlsSize
+				height: dockControlsSize
+
+				background: Image {
+					source: "../assets/icons/wifi/four.svg"
+					layer.enabled: parent.hovered ? true : false
+					layer.effect: MultiEffect {
+						shadowEnabled: true
+						shadowColor: "#60ffffff"
+						shadowBlur: 1
+						blurMax: 24
+						shadowHorizontalOffset: 0
+						shadowVerticalOffset: 0
+					}
+				}
+			}
+
+			Button {
+				width: dockControlsSize
+				height: dockControlsSize
+
+				background: Image {
+					source: "../assets/icons/config.svg"
+					layer.enabled: parent.hovered ? true : false
+					layer.effect: MultiEffect {
+						shadowEnabled: true
+						shadowColor: "#60ffffff"
+						shadowBlur: 1
+						blurMax: 24
+						shadowHorizontalOffset: 0
+						shadowVerticalOffset: 0
+					}
+				}
+			}
+
+			Button {
+				width: 38
+				height: dockControlsSize
+
+				background: Item {
+					Text {
+            	        id: time
+	                    anchors.centerIn: parent
+	                    // text: "25:00"
+	                    text: Qt.formatTime(currentTime, "hh:mm")
+	                    color: "#ffffff"
+	                    font.weight: Font.Medium
+
+	                }
+	                layer.enabled: parent.hovered ? true : false
+	                layer.effect: MultiEffect {
+	                	shadowEnabled: true
+	                	shadowColor: "#60ffffff"
+	                	shadowBlur: 1
+	                	blurMax: 24
+	                	shadowHorizontalOffset: 0
+	                	shadowVerticalOffset: 0
+	                }
+				}
+			}
+
+			Button {
+				width: dockControlsSize
+				height: dockControlsSize
+
+				background: Image {
+					source: "../assets/icons/notification/read.svg"
+					layer.enabled: parent.hovered ? true : false
+					layer.effect: MultiEffect {
+						shadowEnabled: true
+						shadowColor: "#60ffffff"
+						shadowBlur: 1
+						blurMax: 24
+						shadowHorizontalOffset: 0
+						shadowVerticalOffset: 0
+					}
+				}
+			}
+		}
 	}
 }
