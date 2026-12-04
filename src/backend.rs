@@ -14,10 +14,12 @@ pub mod qobject {
         // based on the Rust struct MyObjectRust.
         #[qobject]
         #[qml_element]
-    	#[qproperty(QString, current_system_volume)]
+    	#[qproperty(QString, current_system_volume, cxx_name = "currentSystemVolume")] // took forever to figure out cxx_name exists...arghhhhh--
         type PinnedList = super::PinnedListRust;
 
-        // ill sort these out next time-
+        #[qinvokable]
+        #[cxx_name = "refreshVolume"]
+        fn refresh_volume(self: &PinnedList) -> QString;
 
         #[qinvokable]
         #[cxx_name = "fetchPinnedJSON"]
@@ -73,17 +75,17 @@ impl Default for PinnedListRust {
                 println!("{device}");  // e.g. "Built-in Audio (alsa_output.pci-…)"
                 match device.get_vol() {
                     Ok(volume) => {
-                        println!("Current volume: {volume}%",);
+                        // println!("Current volume: {volume}%",);
                         QString::from(&volume.to_string())
                     }
                     Err(error) => {
-                        eprintln!("Failed to get volume :( -> {error}");
+                        // eprintln!("Failed to get volume :( -> {error}");
                         QString::from("-1") // internally, it inteprets this as no audio
                     }
                 }
             }
             Err(error) => {
-                eprintln!("Failed to get audio device... :( -> {error}");
+                // eprintln!("Failed to get audio device... :( -> {error}");
                 QString::from("-1") // internally, it'll inteprets this as no audio                
             }
         };
@@ -145,6 +147,29 @@ impl qobject::PinnedList {
     //     QString::from(&pinned_json.unwrap())
         
     // }
+
+    pub fn refresh_volume(&self) -> QString {
+		let current_volume = match AudioDevice::from_default() {
+			Ok(device) => {
+				println!("{device}");  // e.g. "Built-in Audio (alsa_output.pci-…)"
+				match device.get_vol() {
+					Ok(volume) => {
+						println!("Current volume: {volume}%",);
+						QString::from(&volume.to_string())
+					}
+					Err(error) => {
+						eprintln!("Failed to get volume :( -> {error}");
+						QString::from("-1") // internally, it inteprets this as no audio
+					}
+				}
+			}
+			Err(error) => {
+				eprintln!("Failed to get audio device... :( -> {error}");
+				QString::from("-1") // internally, it'll inteprets this as no audio                
+			}
+		};        
+        current_volume
+    }
 
     pub fn fetch_pinned_json(&self) -> QString {
         // let mut icons: Vec<AppIcon> = Vec::new();

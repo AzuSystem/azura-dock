@@ -2,11 +2,12 @@ import QtQuick
 import QtQuick.Controls
 import QtQuick.Window
 import org.kde.layershell 1.0 as LayerShell
+import com.azusystem.azura
 
 Window {
 	id: osd
 	title: "Azura OSD"
-	visible: true
+	visible: false
 	width: 420
 	height: 50
 	x: ( screen.width / 2 ) - ( width / 2 )
@@ -15,7 +16,7 @@ Window {
 	color: "transparent"
 	// opacity: 0
 
-	property int volume: 80
+	property int volume: rustBackend.currentSystemVolume
 
 	LayerShell.Window.anchors: LayerShell.Window.AnchorTop
 	LayerShell.Window.layer: LayerShell.Window.LayerOverlay
@@ -28,8 +29,28 @@ Window {
 	//     NumberAnimation { duration: 450; easing.type: Easing.InOutCubic }
 	// }
 
+	PinnedList {
+		id: rustBackend
+
+		onCurrentSystemVolumeChanged: {
+			osd.visible = true
+			console.log("hshshshsh")
+			fadeTimer.restart()
+		}
+	}
+
 	Behavior on opacity {
-		NumberAnimation { duration: 450; easing.type: Easing.InOutCubic }
+		NumberAnimation {
+			duration: 450
+			easing.type: Easing.InOutCubic
+			// onRunningChanged: {
+			// 	if ( osd.opacity = 0.0 ) {
+			// 		osd.visible = false
+			// 	} else {
+			// 		osd.visible = true
+ 			// 	}
+			// }
+		}
 	}
 
 	// function openPanel() {
@@ -42,6 +63,24 @@ Window {
 	//     osd.y = -height
 	//     osd.opacity = 0
 	// }
+
+	Timer {
+		id: checkVolume
+		interval: 1000
+		running: true
+		repeat: true
+		onTriggered: {
+			rustBackend.refreshVolume()
+			console.log(volume)
+		}
+	}
+
+    Timer {
+		id: fadeTimer
+        interval: 2000
+        running: true
+        onTriggered: osd.visible = false
+    }
 
 	Rectangle {
 		id: panel
@@ -127,5 +166,8 @@ Window {
 			}
 
 		}
+	}
+	Component.onCompleted: {
+		console.log(volume)
 	}
 }

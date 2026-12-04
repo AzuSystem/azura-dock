@@ -25,6 +25,8 @@ Rectangle {
 		}
 	}
 
+	OnScreenDisplay {}
+
 	RowLayout {
 		anchors.fill: parent
 		spacing: 0

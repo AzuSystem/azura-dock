@@ -35,7 +35,7 @@ fn main() {
 
 
     if let Some(engine) = engine.as_mut() {
-        engine.load(&QUrl::from("qrc:/layouts/dock/undocked-horizontal.qml"));
+        engine.load(&QUrl::from("qrc:/layouts/Main.qml"));
     }
 
     if let Some(app) = app.as_mut() {
