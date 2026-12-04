@@ -19,7 +19,7 @@ pub mod qobject {
 
         #[qinvokable]
         #[cxx_name = "refreshVolume"]
-        fn refresh_volume(self: &PinnedList) -> QString;
+        fn refresh_volume(self: Pin<&mut PinnedList>) -> QString;
 
         #[qinvokable]
         #[cxx_name = "fetchPinnedJSON"]
@@ -148,7 +148,7 @@ impl qobject::PinnedList {
         
     // }
 
-    pub fn refresh_volume(&self) -> QString {
+    pub fn refresh_volume(mut self: Pin<&mut Self>) -> QString {
 		let current_volume = match AudioDevice::from_default() {
 			Ok(device) => {
 				println!("{device}");  // e.g. "Built-in Audio (alsa_output.pci-…)"
@@ -167,8 +167,9 @@ impl qobject::PinnedList {
 				eprintln!("Failed to get audio device... :( -> {error}");
 				QString::from("-1") // internally, it'll inteprets this as no audio                
 			}
-		};        
-        current_volume
+		};   
+        self.as_mut().set_current_system_volume(current_volume.clone());     
+        current_volume // ik ts code is real funky but im testing smth-
     }
 
     pub fn fetch_pinned_json(&self) -> QString {
