@@ -142,6 +142,8 @@ Item {
 
 		]'
 
+		property var currentSystemVolume: "50"
+
 		function fetchPinnedJSON() {
 			return pinnedModel
 		}
@@ -160,5 +162,9 @@ Item {
 
 		function launchEntry(path) {
 			console.log("[ Dummy Backend ] Received launch signal: " + path)
+		}
+
+		function refreshVolume() {
+			return 0
 		}
 }

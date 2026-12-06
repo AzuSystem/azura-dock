@@ -25,6 +25,7 @@ Window {
 
 	property int selectedCategoryX: 0
 	property int categoryCurrentIndex: 0
+	property bool isProfileCardOpen: false
 	// property string currentModel: pinnedModel
 
 	property var pinnedModel: backend.getPinnedModel()
@@ -133,14 +134,33 @@ Window {
 		}
 	}
 
+	ProfileCard {}
+
 	Rectangle {
 		id: startmenu
 		color: "#801E1122"
 		width: parent.width
-		height: parent.height
+		y: isProfileCardOpen ? parent.height - height : 0
+		height: isProfileCardOpen ? ( parent.height / 5 ) * 4 : parent.height
 		border.color: "#20ffffff"
 		border.width: 1
 		radius: 12
+
+		Behavior on y {
+			NumberAnimation {
+				duration: 200
+				easing: Easing.OutCirc
+			}
+		}
+
+
+		Behavior on height {
+			NumberAnimation {
+				duration: 200
+				easing: Easing.OutCirc
+			}
+		}
+
 
 		TopBar {}
 

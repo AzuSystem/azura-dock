@@ -28,6 +28,10 @@ Rectangle {
 			border.color: "#26ffffff"
 		}
 
+		onClicked: {
+			isProfileCardOpen = !isProfileCardOpen
+		}
+
 		Image {
 			source: "../../assets/icons/account.svg"
 			width: 16

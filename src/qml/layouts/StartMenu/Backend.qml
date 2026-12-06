@@ -225,5 +225,4 @@ Item {
 		// frontend.refreshModels()
 		// console.log(pinnedModel)		
 	}
-
 }
