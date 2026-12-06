@@ -94,7 +94,7 @@ Window {
         }
     }
 
-    NotificationArea {}
+    // NotificationArea {}
 
     // width: dock.width
 }
