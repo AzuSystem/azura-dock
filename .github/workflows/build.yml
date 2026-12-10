@@ -1,6 +1,8 @@
 name: Compile Linux Binary
 
 on:
+  workflow_dispatch:
+
 env:
   CARGO_TERM_COLOR: always
 
