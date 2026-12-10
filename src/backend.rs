@@ -32,6 +32,10 @@ pub mod qobject {
         #[qinvokable]
         #[cxx_name = "fetchRecentsJSON"]
         fn fetch_recents_json(self: &PinnedList) -> QString;       
+
+        #[qinvokable]
+        #[cxx_name = "fetchPinnedDock"]
+        fn fetch_pinned_dock(self: &PinnedList) -> QString;
         
         #[qinvokable]
         #[cxx_name = "writePinnedModel"]
@@ -39,7 +43,11 @@ pub mod qobject {
         
         #[qinvokable]
         #[cxx_name = "launchEntry"]
-        fn launch_entry(self: &PinnedList, exec: &QString);       
+        fn launch_entry(self: &PinnedList, exec: &QString, json: &QString);       
+
+        #[qinvokable]
+        #[cxx_name = "launchEntryNoRecents"]
+        fn launch_entry_norecents(self: &PinnedList, exec: &QString);   
 
     }
 }
@@ -214,8 +222,29 @@ impl qobject::PinnedList {
     }
 
     pub fn fetch_recents_json(&self) -> QString {
+        // i genuinely need to rethink how to implement recents...
+        // let Some(config_dir) = BaseDirs::new().map(|dir| dir.config_dir().to_path_buf()) else {
+        //     return QString::default();
+        // };
+
+        // let recents_path = config_dir.join("AzuraDE/StartMenu/recents.json");
+        // let recents_json = fs::read_to_string(recents_path).unwrap_or_default();
+
+        // QString::from(recents_json.as_str())
+
         let mut icons: Vec<AppIcon> = Vec::new();
         QString::from(serde_json::to_string(&icons).unwrap())
+    }
+
+    pub fn fetch_pinned_dock(&self) -> QString {
+        let Some(config_dir) = BaseDirs::new().map(|dir| dir.config_dir().to_path_buf()) else {
+            return QString::default();
+        };
+
+        let pinned_path = config_dir.join("AzuraDE/Dock/pinned.json");
+        let pinned_json = fs::read_to_string(pinned_path).unwrap_or_default();
+
+        QString::from(pinned_json.as_str())
     }
 
     pub fn write_pinned(&self, json_str: &QString) {
@@ -227,7 +256,21 @@ impl qobject::PinnedList {
         }
     }
 
-    pub fn launch_entry(&self, file: &QString) {
+    pub fn launch_entry(&self, file: &QString, json_str: &QString) {
+        // if let Some(config_dir) = BaseDirs::new().map(|dir| dir.config_dir().to_path_buf()) {
+        //     let recents_path = config_dir.join("AzuraDE/StartMenu");
+        //     let recents_dir = Path::new(&pinned_path);
+            
+        //     fs::write(recents_dir.join("recents.json"), json_str.to_string());
+        // }        
+
+        std::process::Command::new("dex")
+            .arg(file.to_string())
+            .spawn()
+            .unwrap();
+    }    
+
+    pub fn launch_entry_norecents(&self, file: &QString) {
         std::process::Command::new("dex")
             .arg(file.to_string())
             .spawn()

@@ -14,7 +14,14 @@ Button {
 
 	TapHandler {
 		acceptedButtons: Qt.LeftButton
-		onTapped: { backend.launchEntry(filePath) }
+		onTapped: {
+			backend.launchEntry(
+				filePath,
+				'{"name": "' + appName + '",
+				"icon": "' + iconPath + '",
+				"path": "' + filePath + '"}'
+			)
+		}
 	}
 
 	TapHandler {
@@ -98,7 +105,12 @@ Button {
 		Action {
 			text: "Open"
 			onTriggered: {
-				backend.launchEntry(filePath)
+				backend.launchEntry(
+					filePath,
+					'{"name": "' + appName + '",
+					"icon": "' + iconPath + '",
+					"path": "' + filePath + '"}'
+				)
 			}
 		}
 

@@ -22,7 +22,7 @@ Button {
     }
 
     onClicked: {
-        backend.launchEntry(filePath) 
+        backend.launchEntryNoRecents(filePath) 
     }
     
     property string iconSource: "../assets/icons/unknown.svg"
@@ -31,7 +31,8 @@ Button {
         anchors.centerIn: parent
         width: parent.width - 20
         height: parent.height - 20
-        source: "../" + appicon.iconSource
+        // source: "../" + appicon.iconSource
+        source: iconSource
         scale: parent.pressed ? 0.95 : parent.hovered ? 1.05 : 1.0
 
 

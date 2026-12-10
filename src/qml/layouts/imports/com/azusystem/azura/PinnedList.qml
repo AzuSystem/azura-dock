@@ -199,8 +199,12 @@ Item {
 			console.log("[ Dummy Backend ] Updated pinned list")
 		}
 
-		function launchEntry(path) {
+		function launchEntry(path, json) {
 			console.log("[ Dummy Backend ] Received launch signal: " + path)
+		}
+
+		function launchEntryNoRecents(path) {
+			console.log("[ Dummy Backend ] Received launch signal with no recent pinning: " + path)
 		}
 
 		function refreshVolume() {

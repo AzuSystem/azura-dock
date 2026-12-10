@@ -206,11 +206,17 @@ Item {
 		return recentsModel
 	}
 
-	function launchEntry(path) {
+	function launchEntry(path, json) {
 		console.log("Launch Entry: " + path)
-		rustBackend.launchEntry(path)
+		rustBackend.launchEntry(path, json)
 		startMenu.active = false
 	}
+
+	function launchEntryNoRecents(path) {
+		console.log("Launch Entry: " + path)
+		rustBackend.launchEntryNoRecents(path)
+		startMenu.active = false
+	}	
 
 	function pinLauncherEntry(json) {
 		console.log(json)
