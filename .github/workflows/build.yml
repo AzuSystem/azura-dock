@@ -1,11 +1,6 @@
 name: Compile Linux Binary
 
 on:
-  push:
-    branches: [ "main" ]
-  pull_request:
-    branches: [ "main" ]
-
 env:
   CARGO_TERM_COLOR: always
 
@@ -23,7 +18,7 @@ jobs:
     - name: Setup Build Environment
       run: |
         apt update
-        apt install -y qt6-base-dev qt6-declarative-dev qt6-5compat-dev rustup clang
+        apt install -y qt6-base-dev qt6-declarative-dev qt6-5compat-dev rustup clang libpulse-dev
         rustup default stable
         
     - name: Build
