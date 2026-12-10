@@ -22,35 +22,33 @@ Window {
 		radius: 12
 
 		Row {
-			leftPadding: 16
-			rightPadding: 16
+			leftPadding: 8
+			rightPadding: 8
+			topPadding: 8
 			spacing: 16
-
-			Rectangle {
-				width: 72
-				height: 72
-				radius: 36
-				color: "#33838383"
-				border.color: "#20ffffff"
-			}
 
 			Column {
 				anchors.verticalCenter: parent.verticalCenter
 
 				Text {
-					text: "Username"
+					text: "hii, for now just use `nmcli`.\nThis menu should be ready\nin the next build.\nPlease understand... ^^''"
 					color: "white"
-					font.pixelSize: 20
-					font.weight: Font.Medium
 				}
 
-				Text {
-					text: "Uptime: 0h"
-					color: "white"
-					font.pixelSize: 15
-					font.weight: Font.Light
-					opacity: 0.5
-				}
+				// Text {
+				// 	text: "Username"
+				// 	color: "white"
+				// 	font.pixelSize: 20
+				// 	font.weight: Font.Medium
+				// }
+
+				// Text {
+				// 	text: "Uptime: 0h"
+				// 	color: "white"
+				// 	font.pixelSize: 15
+				// 	font.weight: Font.Light
+				// 	opacity: 0.5
+				// }
 			}
 		}
 
