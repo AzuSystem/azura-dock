@@ -18,6 +18,22 @@ Window {
 
 	property int volume: rustBackend.currentSystemVolume
 
+	property string volumeIcon: {
+		switch(true) {
+			case volume < 50:
+				return "low.svg";
+				break;
+			case volume >= 50:
+				return "high.svg";
+				break;
+			case volume = 0:
+				return "off.svg"
+				break;
+			default:
+				return "high.svg";
+		}
+	}
+
 	LayerShell.Window.anchors: LayerShell.Window.AnchorTop
 	LayerShell.Window.layer: LayerShell.Window.LayerOverlay
 	LayerShell.Window.margins.top: 15
@@ -34,7 +50,6 @@ Window {
 
 		onCurrentSystemVolumeChanged: {
 			osd.visible = true
-			console.log("hshshshsh")
 			fadeTimer.restart()
 		}
 	}
@@ -71,7 +86,7 @@ Window {
 		repeat: true
 		onTriggered: {
 			rustBackend.refreshVolume()
-			console.log(volume)
+			// console.log(volume)
 		}
 	}
 
@@ -100,7 +115,7 @@ Window {
 			Image {
 				width: 28
 				height: 28
-				source: "../assets/icons/volume/high.svg"
+				source: "../assets/icons/volume/" + volumeIcon
 			}
 
 			Rectangle {

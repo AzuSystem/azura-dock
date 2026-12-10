@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Controls
 import QtQuick.Effects
 import QtQuick.Layouts
+import com.azusystem.azura
 import "Dock"
 
 Rectangle {
@@ -15,8 +16,26 @@ Rectangle {
 	clip: true
 
 	readonly property int dockControlsSize: 20
-	// readonly property int volumeLevel: 3
-	readonly property string volumeLevel: "high"
+
+	property int volume: backend.currentSystemVolume
+
+	property string volumeIcon: {
+		switch(true) {
+			case volume < 50:
+				return "low.svg";
+				break;
+			case volume >= 50:
+				return "high.svg";
+				break;
+			case volume = 0:
+				return "off.svg"
+				break;
+			default:
+				return "high.svg";
+		}
+	}
+
+	// property bool isWifiMenuOpen: false
 
 	Behavior on opacity {
 		NumberAnimation {
@@ -25,7 +44,7 @@ Rectangle {
 		}
 	}
 
-	OnScreenDisplay {}
+	PinnedList { id: backend }
 
 	RowLayout {
 		anchors.fill: parent
@@ -69,32 +88,31 @@ Rectangle {
 
 		DividerV { Layout.alignment: Qt.AlignVCenter } // more like MalodyV :fire:^TREE(3)
 
-		ListModel {
-			id: pinnedDockItems
-			ListElement {
-				iconSrc: "../assets/icons/dolphin.svg"
-			}
+		// ListModel {
+		// 	id: pinnedDockItems
+		// 	ListElement {
+		// 		iconSrc: "../assets/icons/dolphin.svg"
+		// 	}
 
-			ListElement {
-				iconSrc: "../assets/icons/dolphin.svg"
-			}
+		// 	ListElement {
+		// 		iconSrc: "../assets/icons/dolphin.svg"
+		// 	}
 
-			ListElement {
-				iconSrc: "../assets/icons/dolphin.svg"
-			}
+		// 	ListElement {
+		// 		iconSrc: "../assets/icons/dolphin.svg"
+		// 	}
 
-			ListElement {
-				iconSrc: "../assets/icons/dolphin.svg"
-			}
-
-		}
+		// 	ListElement {
+		// 		iconSrc: "../assets/icons/dolphin.svg"
+		// 	}
+		// }
 
 		ListView {
 			// width: window.width - ( window.height - 1 ) - dockControls.width - 14 // done to excl. start button + divider.. wth is this code-
 			Layout.fillWidth: true
 			Layout.fillHeight: true
 			orientation: ListView.Horizontal
-			model: pinnedDockItems
+			model: JSON.parse(backend.fetchPinnedDock())
 			spacing: 0
 			clip: true
 
@@ -106,7 +124,8 @@ Rectangle {
 			}
 
 			delegate: AppIcon {
-				iconSource: iconSrc
+				iconSource: modelData.icon
+				filePath: modelData.path
 			}
 		}
 
@@ -142,7 +161,7 @@ Rectangle {
 				height: dockControlsSize
 
 				background: Image {
-					source: "../assets/icons/volume/" + volumeLevel + ".svg"
+					source: "../assets/icons/volume/" + volumeIcon
 					layer.enabled: parent.hovered ? true : false
 					layer.effect: MultiEffect {
 						shadowEnabled: true
@@ -158,6 +177,8 @@ Rectangle {
 			Button {
 				width: dockControlsSize
 				height: dockControlsSize
+
+				onClicked: wifiMenu.visible = !wifiMenu.visible
 
 				background: Image {
 					source: "../assets/icons/wifi/four.svg"

@@ -142,6 +142,41 @@ Item {
 
 		]'
 
+	property var pinnedDockModel: '
+		[
+			{
+				"name": "mt*syn on youtube :3",
+				"icon": "../assets/icons/dolphin.svg",
+				"path": ""
+			},
+			{
+				"name": "Higurashi",
+				"icon": "../assets/icons/dolphin.svg",
+				"path": ""
+			},
+			{
+				"name": "Katawa Shoujo",
+				"icon": "../assets/icons/dolphin.svg",
+				"path": ""
+			},
+			{
+				"name": "Clannad",
+				"icon": "../assets/icons/dolphin.svg",
+				"path": ""
+			},
+			{
+				"name": "Little Busters",
+				"icon": "../assets/icons/dolphin.svg",
+				"path": ""
+			},
+			{
+				"name": "ddlc",
+				"icon": "../assets/icons/dolphin.svg",
+				"path": ""
+			}
+		]'
+		// ddlc: 
+
 		property var currentSystemVolume: "50"
 
 		function fetchPinnedJSON() {
@@ -154,6 +189,10 @@ Item {
 
 		function fetchRecentsJSON() {
 			return recentsModel
+		}
+
+		function fetchPinnedDock() {
+			return pinnedDockModel
 		}
 
 		function writePinnedModel(json) {

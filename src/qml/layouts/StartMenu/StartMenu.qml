@@ -146,20 +146,20 @@ Window {
 		border.width: 1
 		radius: 12
 
-		Behavior on y {
-			NumberAnimation {
-				duration: 200
-				easing: Easing.OutCirc
-			}
-		}
+		// Behavior on y {
+		// 	NumberAnimation {
+		// 		duration: 200
+		// 		easing: Easing.OutCirc
+		// 	}
+		// }
 
 
-		Behavior on height {
-			NumberAnimation {
-				duration: 200
-				easing: Easing.OutCirc
-			}
-		}
+		// Behavior on height {
+		// 	NumberAnimation {
+		// 		duration: 200
+		// 		easing: Easing.OutCirc
+		// 	}
+		// }
 
 
 		TopBar {}

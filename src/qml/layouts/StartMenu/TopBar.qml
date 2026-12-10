@@ -29,7 +29,7 @@ Rectangle {
 		}
 
 		onClicked: {
-			isProfileCardOpen = !isProfileCardOpen
+			// isProfileCardOpen = !isProfileCardOpen
 		}
 
 		Image {

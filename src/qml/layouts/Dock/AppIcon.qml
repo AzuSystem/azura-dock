@@ -8,6 +8,8 @@ Button {
 
     hoverEnabled: true
 
+    property string filePath: ""
+
     background: Rectangle {
         color: parent.pressed ? "#20000000" : parent.hovered ? "#07ffffff" : "#00ffffff"
 
@@ -17,6 +19,10 @@ Button {
                 easing.type: Easing.InOutQuart
             }
         }
+    }
+
+    onClicked: {
+        backend.launchEntry(filePath) 
     }
     
     property string iconSource: "../assets/icons/unknown.svg"
@@ -38,11 +44,13 @@ Button {
 
     }
 
+    // indicator
     Rectangle {
         color: "#ffffffff"
         width: 5 // 20 when open
         height: 5
         radius: 2.5
+        visible: false
 
         anchors.horizontalCenter: parent.horizontalCenter
         y: parent.height - ( height / 2 )

@@ -2,7 +2,8 @@ import QtQuick
 import QtQuick.Controls
 import QtQuick.Window
 import org.kde.layershell 1.0 as LayerShell
-    
+import "Dock"
+
 Window {
     id: window
     visible: true
@@ -28,6 +29,21 @@ Window {
     property date currentDate: new Date()
     property bool allowAutoHide: true
     property bool autoHidden: false // the visibility of the dock itself
+
+    property bool isModalOpen: {
+        if ( startMenu.active || wifiMenu.visible ) {
+            return true
+        } else {
+            return false
+        }
+    }
+
+    WifiMenu {
+        id: wifiMenu
+        visible: false
+    }
+    
+    OnScreenDisplay {}
 
     Behavior on y {
         NumberAnimation {
@@ -57,7 +73,7 @@ Window {
         running: allowAutoHide
         repeat: false
 
-        onTriggered: { if (!autoHideMouseArea.containsMouse && !startMenu.active) { autoHidden = true } }
+        onTriggered: { if ( !autoHideMouseArea.containsMouse && !isModalOpen ) { autoHidden = true } }
     }
 
     DockHorizontal { id: dock }
