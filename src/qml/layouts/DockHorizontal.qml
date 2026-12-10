@@ -19,21 +19,23 @@ Rectangle {
 
 	property int volume: backend.currentSystemVolume
 
-	property string volumeIcon: {
-		switch(true) {
-			case volume < 50:
-				return "low.svg";
-				break;
-			case volume >= 50:
-				return "high.svg";
-				break;
-			case volume = 0:
-				return "off.svg"
-				break;
-			default:
-				return "high.svg";
-		}
-	}
+	// property string volumeIcon: {
+	// 	switch(true) {
+	// 		case volume < 50:
+	// 			return "low.svg";
+	// 			break;
+	// 		case volume >= 50:
+	// 			return "high.svg";
+	// 			break;
+	// 		case volume = 0:
+	// 			return "off.svg"
+	// 			break;
+	// 		default:
+	// 			return "high.svg";
+	// 	}
+	// }
+
+	property string volumeIcon: "high.svg" // temporary
 
 	// property bool isWifiMenuOpen: false
 

@@ -48,12 +48,15 @@ pub mod qobject {
         #[qinvokable]
         #[cxx_name = "launchEntryNoRecents"]
         fn launch_entry_norecents(self: &PinnedList, exec: &QString);   
-
     }
+
+    impl cxx_qt::Threading for PinnedList {}
+
 }
 
 use core::pin::Pin;
 use cxx_qt_lib::QString;
+use cxx_qt::Threading;
 use directories::BaseDirs;
 use std::fs;
 use std::path::Path;
@@ -193,32 +196,35 @@ impl qobject::PinnedList {
     }
 
     pub fn fetch_all_apps_json(&self) -> QString {
-        let mut icons: Vec<AppIcon> = Vec::new();
-        let applications_dir = Path::new("/usr/share/applications");
+        // let qt_thread = self.qt_thread();
 
-                for entry in fs::read_dir(applications_dir).unwrap() {
-                    let entry = entry.unwrap();
-                    if entry.path().extension().is_some_and(|ext|ext == "desktop") {
-                        let file = DesktopEntry::from_path(entry.path(), None::<&[&str]>).unwrap();
+        // std::thread::spawn(move || {
+            let mut icons: Vec<AppIcon> = Vec::new();
+            let applications_dir = Path::new("/usr/share/applications");
 
-                        let file_name = file.name(&["en"]).unwrap_or_default().to_string();
-                        let file_icon = freedesktop_icons::lookup(file.icon().unwrap_or_default().to_string().as_str())
-                            .with_size(64)
-                            .find()
-                            .map(|path|path.to_string_lossy().into_owned())
-                            .unwrap_or_else(|| "qrc:/assets/icons/exclamation.svg".to_string());
+                    for entry in fs::read_dir(applications_dir).unwrap() {
+                        let entry = entry.unwrap();
+                        if entry.path().extension().is_some_and(|ext|ext == "desktop") {
+                            let file = DesktopEntry::from_path(entry.path(), None::<&[&str]>).unwrap();
 
-                        let app = AppIcon {
-                            name: file_name,
-                            icon: "file://".to_string() + &file_icon, // breaks the qrc thingy but will fix soon
-                            path: entry.path().to_string_lossy().to_string(),
-                        };
+                            let file_name = file.name(&["en"]).unwrap_or_default().to_string();
+                            let file_icon = freedesktop_icons::lookup(file.icon().unwrap_or_default().to_string().as_str())
+                                .with_size(64)
+                                .find()
+                                .map(|path|path.to_string_lossy().into_owned())
+                                .unwrap_or_else(|| "qrc:/assets/icons/exclamation.svg".to_string());
 
-                        icons.push(app);
+                            let app = AppIcon {
+                                name: file_name,
+                                icon: "file://".to_string() + &file_icon, // breaks the qrc thingy but will fix soon
+                                path: entry.path().to_string_lossy().to_string(),
+                            };
+
+                            icons.push(app);
+                        }
                     }
-                }
-        QString::from(serde_json::to_string(&icons).unwrap())
-
+            QString::from(serde_json::to_string(&icons).unwrap())
+        // });
     }
 
     pub fn fetch_recents_json(&self) -> QString {
