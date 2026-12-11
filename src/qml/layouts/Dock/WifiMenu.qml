@@ -31,7 +31,7 @@ Window {
 				anchors.verticalCenter: parent.verticalCenter
 
 				Text {
-					text: "hii, for now just use `nmcli`.\nThis menu should be ready\nin the next build.\nPlease understand... ^^''"
+					text: "hii, for now just use `nmtui`.\nThis menu should be ready\nin the next build.\nPlease understand... ^^''"
 					color: "white"
 				}
 
